@@ -123,7 +123,7 @@ def implementations():
 <article class="code-entry"><h3>Deep Learning and Machine Learning from Scratch</h3>
 <p class="metadata">Ongoing</p>
 <p>I am working through implementations of mathematical methods, classical machine learning algorithms, and neural networks using exercises from Deep-ML.</p>
-<p class="entry-links">{link('Deep-ML — Becoming an AI Researcher', collection, 'Course')}</p></article>
+<p class="entry-links">{resource_link('Code', 'https://github.com/manuelpaeza/ml-research-engineering-practice')} {link('Deep-ML — Becoming an AI Researcher', collection, 'Course')}</p></article>
 <article class="code-entry"><h3>Language Modeling and Transformers from Scratch</h3>
 <p class="metadata">Planned implementations</p>
 <p>I plan to build a GPT-style transformer in PyTorch, from causal self-attention and decoder blocks to autoregressive training and inference.</p></article>
