@@ -48,8 +48,8 @@ Without these scripts, prose and code remain readable and math remains LaTeX.
 
 1. Choose a stable lowercase hyphenated slug and category. Reports use
    `training-reports`; notes use `pretraining`, `optimization`, `architectures`,
-   `generalization`, `inference-and-sampling`, `ml-systems`, or `reinforcement-learning`.
-   Independent investigations use `research`.
+   `generalization`, `model-cognition`, or `inference-and-sampling`. Older
+   `ml-systems`, `research`, and `reinforcement-learning` paths remain supported.
 2. Copy `ml-notes/_templates/article.html` to
    `ml-notes/_articles/<category>/<slug>.html` (create the category directory).
    This file is an HTML **body fragment**, not a full page. Replace the formatting

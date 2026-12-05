@@ -23,31 +23,41 @@
 <main id="main" class="page-content">
 <div class="ml-notebook">
 <header class="notebook-intro"><h2>ML Research Notes</h2>
-<p>This page contains a collection of mathematical notes, training reports, and research investigations into the foundations of modern deep learning, with an emphasis on language model pretraining, optimization and learning dynamics, model architectures, and generalization.</p>
+<p>This notebook covers the mathematical foundations of modern deep learning. The first seven sections describe topics for future notes and experiments. The final section collects external resources.</p>
 <p>I am particularly interested in understanding these topics through the lens of algorithms, high-dimensional probability, random optimization, and statistical inference, combining mathematical analysis with controlled empirical experiments.</p></header>
-<section aria-labelledby="training-reports"><h3 id="training-reports">I. Training Reports &amp; Experiments</h3>
-<p>A collection of empirical investigations into language model training, including training configurations, optimization experiments, architectural ablations, scaling behavior, and reproducible results.</p>
-<p class="metadata">No training reports published yet.</p>
-</section><section aria-labelledby="technical-notes"><h3 id="technical-notes">II. Mathematical &amp; Technical Notes</h3>
-<p>The notes will include mathematical derivations, algorithmic analysis, implementation details, literature discussions, and empirical observations.</p>
-<p class="metadata">No technical notes published yet. Future notes will be organized by the following topics.</p>
-<div class="note-category"><h4 id="pretraining">Pretraining and Scaling Laws</h4></div>
-<div class="note-category"><h4 id="optimization">Optimization and Learning Dynamics</h4></div>
-<div class="note-category"><h4 id="architectures">Model Architectures and Algorithms</h4></div>
-<div class="note-category"><h4 id="generalization">Generalization and Feature Learning</h4></div>
-<div class="note-category"><h4 id="inference-and-sampling">Statistical Inference and Sampling</h4></div>
-<div class="note-category"><h4 id="ml-systems">ML Systems and Computational Efficiency</h4></div>
-<div class="note-category"><h4 id="reinforcement-learning">Post-Training and Reinforcement Learning</h4></div>
-</section><section aria-labelledby="research"><h3 id="research">III. Research Investigations</h3>
-<p>A section dedicated to ongoing independent theoretical and empirical research projects in modern machine learning.</p>
+<section aria-labelledby="pretraining">
+<span id="ml-systems"></span>
+<span id="technical-notes"></span>
+<h3 id="pretraining">I. Language Model Pretraining</h3><p>Autoregressive objectives, scaling laws, initialization, training stability, and computational efficiency.</p>
 
-<p>Prospective research directions include the following. These are potential future investigations, not completed research or published results.</p><ul class="notebook-list">
-<li>Multimode Optimization Across Neural Network Architectures</li>
-<li>Optimization Dynamics and Feature Learning</li>
-<li>Hyperparameter Transfer Across Model Scales</li>
-<li>Statistical and Algorithmic Generalization in Transformers</li>
-<li>Sampling Efficiency in Generative and Reasoning Models</li>
-</ul></section><section aria-labelledby="resources"><h3 id="resources">IV. Selected Resources</h3>
+</section>
+<section aria-labelledby="optimization">
+<h3 id="optimization">II. Optimization and Learning Dynamics</h3><p>How optimizer choice, curvature, and the spectrum of the Hessian shape neural network training.</p>
+
+</section>
+<section aria-labelledby="architectures">
+<h3 id="architectures">III. Model Architectures and Algorithms</h3><p>Attention mechanisms, transformer architectures, inductive biases, and efficient inference.</p>
+
+</section>
+<section aria-labelledby="generalization">
+<h3 id="generalization">IV. Statistical Learning and Feature Learning</h3><p>High-dimensional statistical inference, generalization, and the conditions under which neural networks learn features or behave like kernel methods.</p>
+
+</section>
+<section aria-labelledby="model-cognition">
+<span id="research"></span>
+<h3 id="model-cognition">V. Model Cognition and Emergent Computation</h3><p>In <a href="projects.html#learning-to-infer">Learning to Infer</a>, I study which inference algorithms transformers acquire during training and how to identify and test these computations in learned representations.</p>
+
+</section>
+<section aria-labelledby="inference-and-sampling">
+<span id="reinforcement-learning"></span>
+<h3 id="inference-and-sampling">VI. Sampling, Generative Models and Post-Training</h3><p>Sampling and inference in high dimensions, diffusion models, reinforcement learning, and language model post-training.</p>
+
+</section>
+<section aria-labelledby="training-reports">
+<h3 id="training-reports">VII. Training Reports and Experiments</h3><p>Training configurations, architectural ablations, and reproducible experiments in language model training.</p>
+
+</section>
+<section aria-labelledby="resources"><h3 id="resources">VIII. Selected Resources</h3>
 <p>An evolving collection of courses, lecture notes, monographs, research papers, technical reports, and implementations on the mathematical, algorithmic, and empirical foundations of modern deep learning.</p>
 <details class="resource-group"><summary><h4>Language Model Pretraining and Architecture <span class="metadata">(7 resources)</span></h4></summary>
 <ul class="notebook-list">

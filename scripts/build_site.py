@@ -5,16 +5,32 @@ import argparse
 import ml_notes
 ROOT = Path(__file__).resolve().parents[1]
 
-def link(text, url):
+LINK_ICONS = {
+    'CV': 'id-card', 'Google Scholar': 'google-scholar', 'GitHub': 'github',
+    'LinkedIn': 'linkedin', 'X': 'x-twitter', 'Email': 'envelope',
+    'Paper': 'file-lines', 'Original paper': 'file-lines', 'Report': 'file-lines',
+    'arXiv': 'arxiv', 'Code': 'github', 'Slides': 'chalkboard',
+    'PDF': 'book-open', 'Course': 'graduation-cap', 'Documentation': 'book-open',
+    'Fork': 'code-fork', 'Release': 'tag',
+}
+
+def link(text, url, icon=None):
     extra = ' target="_blank" rel="noopener noreferrer"' if url.startswith(('https:', 'http:')) or url.endswith('.pdf') else ''
-    return f'<a href="{escape(url, quote=True)}"{extra}>{escape(text)}</a>'
+    graphic = (f'<svg class="link-icon" aria-hidden="true" focusable="false">'
+               f'<use href="assets/link-icons.svg#{LINK_ICONS[icon]}"></use></svg>' if icon else '')
+    return f'<a href="{escape(url, quote=True)}"{extra}>{graphic}{escape(text)}</a>'
+
+def resource_link(label, url):
+    return link(f'[{label}]', url, label)
+
+ising_paper = ('Manuscripts in Preparation', 'Low-Dimensional ℓ₁ Embeddings of Ising Disagreement Metrics via Functional Inequalities', ['Manuel Paez','Alexandr Andoni'], 'Manuscript in preparation, 2026.', [])
 
 papers = [
  ('Research Papers', 'Fast Geometric Spanners via Approximate Nearest Neighbor Search', ['Alexandr Andoni','Manuel Paez','Krish Singal','Tian Zhang'], 'Innovations in Theoretical Computer Science (ITCS), 2027. Accepted.', [('arXiv','https://arxiv.org/abs/2609.26934')]),
  ('Research Papers', 'Asymmetric Similarity Matching: A Normative Framework for Predictive Neural Computation', ['Xuehao Ding','Marco Zenari','Manuel Paez','Dmitri B. Chklovskii'], 'Submitted to Neural Computation, 2026.', []),
  # Preserve agreed website order until the HiLD manuscript author order is confirmed.
  ('Workshop Publications', 'Rank-One Spectral Normalization Accelerates Projected Feature Learning', ['Chryseis Xinyi Liu','Manuel Paez'], 'ICML 2026 Workshop on High-Dimensional Learning Dynamics (HiLD), 2026.', [('Paper','https://openreview.net/forum?id=ufLJLAUCO6'),('Code','https://github.com/Chryseisliu/spectral_normalization_accelerates_feature_learning')]),
- ('Manuscripts in Preparation', 'Low-Dimensional ℓ₁ Embeddings of Ising Disagreement Metrics via Functional Inequalities', ['Manuel Paez','Alexandr Andoni'], 'Manuscript in preparation, 2026.', [])
+ ising_paper
 ]
 # Optional slides field links only verified presentation PDFs.
 projects = [
@@ -37,13 +53,13 @@ def paper(p):
     status_html = escape(status)
     for venue in ['Innovations in Theoretical Computer Science (ITCS)', 'Neural Computation', 'ICML 2026 Workshop on High-Dimensional Learning Dynamics (HiLD)']:
         status_html = status_html.replace(escape(venue), '<em>'+escape(venue)+'</em>')
-    return f'<li class="entry"><h3>{escape(title)}</h3><p class="authors">{names}</p><p class="metadata">{status_html}</p><p class="entry-links">'+ ' '.join(link('['+label+']',url) for label,url in links)+'</p></li>'
+    return f'<li class="entry"><h3>{escape(title)}</h3><p class="authors">{names}</p><p class="metadata">{status_html}</p><p class="entry-links">'+ ' '.join(resource_link(label,url) for label,url in links)+'</p></li>'
 
 def project(p):
     title, meta, pdf, course, slides = p
-    links = link('[Report]' if 'Course report' in meta else '[PDF]', 'projects/'+pdf)
-    if course: links += ' ' + link('[Course]',course)
-    if slides: links += ' ' + link('[Slides]',slides)
+    links = resource_link('Report' if 'Course report' in meta else 'PDF', 'projects/'+pdf)
+    if course: links += ' ' + resource_link('Course',course)
+    if slides: links += ' ' + resource_link('Slides',slides)
     return f'<li class="entry"><h3>{escape(title)}</h3><p class="metadata">{escape(meta)}</p><p class="entry-links">{links}</p></li>'
 
 def listing(items, renderer): return '<ul class="bibliography">'+ '\n'.join(renderer(p) for p in items)+'</ul>'
@@ -53,6 +69,8 @@ def page(filename, title, description, body, home=False, redirect=None, extra_he
     active = "ml-notes.html" if filename.startswith("ml-notes/") else filename
     nav = ' '.join(f'<a href="{prefix}{url}"'+(' aria-current="page"' if active==url else '')+f'>{name}</a>' for name,url in [('Home','index.html'),('Publications','publications.html'),('Projects','projects.html'),('ML Research Notes','ml-notes.html'),('Code','code.html'),('CV','manuelpaez_curriculum_vitae.pdf')])
     css_version = "20261125-library" if filename == "ml-notes.html" else "20261125-hybrid"
+    if filename in ('index.html', 'publications.html', 'projects.html', 'code.html'):
+        css_version = '20261205-icons'
     canonical = 'https://manuelpaeza.github.io/'+filename
     refresh = f'<meta http-equiv="refresh" content="0; url={redirect}">' if redirect else ''
     result=f'''<!doctype html>
@@ -87,21 +105,52 @@ def page(filename, title, description, body, home=False, redirect=None, extra_he
     (ROOT/filename).parent.mkdir(parents=True, exist_ok=True)
     (ROOT/filename).write_text(result)
 
+def current_research(heading):
+    _, title, _, status, _ = ising_paper
+    return f'''<section><h2>{heading}</h2>
+<ul class="bibliography">
+<li class="entry" id="learning-to-infer"><h3>Learning to Infer: Statistical Foundations of Emergent Computation in Transformers</h3>
+<p class="metadata">Independent research · December 2026 – Present</p>
+<p>Investigating the statistical and optimization principles that determine which inference algorithms transformers acquire during training. This project combines ideas from high-dimensional statistical inference, feature learning, and learning dynamics with controlled experiments and mechanistic analysis of learned representations.</p></li>
+<li class="entry" id="ising-embeddings"><h3>{escape(title)}</h3>
+<p class="metadata">Joint work with Alexandr Andoni · {escape(status)}</p>
+<p>We investigate how functional inequalities and weak dependence can be used to embed Ising disagreement metrics in low-dimensional ℓ₁ spaces.</p></li>
+</ul></section>'''
+
+def implementations():
+    collection = 'https://www.deep-ml.com/collections/Becoming%20an%20AI%20Researcher'
+    return f'''<section><h2>Modern Machine Learning Implementations</h2>
+<article class="code-entry"><h3>Deep Learning and Machine Learning from Scratch</h3>
+<p class="metadata">Ongoing</p>
+<p>I am working through implementations of mathematical methods, classical machine learning algorithms, and neural networks using exercises from Deep-ML.</p>
+<p class="entry-links">{link('Deep-ML — Becoming an AI Researcher', collection, 'Course')}</p></article>
+<article class="code-entry"><h3>Language Modeling and Transformers from Scratch</h3>
+<p class="metadata">Planned implementations</p>
+<p>I plan to build a GPT-style transformer in PyTorch, from causal self-attention and decoder blocks to autoregressive training and inference.</p></article>
+<article class="code-entry"><h3>Optimization Algorithms and Training Dynamics</h3>
+<p class="metadata">Planned experiments</p>
+<p>I plan to implement SGD, AdamW, and Muon in a common training pipeline and compare how optimizer choice and learning-rate schedules affect training dynamics.</p></article>
+</section>'''
+
 def main(preview=False):
     bio = f'''<section aria-labelledby="introduction"><h2 id="introduction">Introduction</h2>
     <p>Hello! I am a final-year M.S. student in Computer Science at Columbia University, where I am advised by {link('Alexandr Andoni','https://www.cs.columbia.edu/~andoni/')} and {link('Dmitri “Mitya” Chklovskii','https://neural-circuits-and-algorithms.github.io/')}. I previously earned B.A. degrees in Computer Science and Mathematics from {link('Columbia University','https://www.columbia.edu/')}.</p>
-    <p>My research interests are in theoretical computer science, high-dimensional probability, statistical mechanics, and machine learning. I am especially interested in the computational barriers and algorithmic thresholds that arise in high-dimensional random optimization and sampling problems.</p></section>'''
+    <p>My research interests are in theoretical computer science, high-dimensional probability, statistical mechanics, and machine learning. I am especially interested in the computational barriers and algorithmic thresholds that arise in high-dimensional random optimization and sampling problems.</p>
+    <p>More recently, I have been interested in applying ideas from high-dimensional statistics, probability, and random optimization to understand the foundations of modern machine learning, particularly feature learning, learning dynamics, and the emergence of internal computational mechanisms in neural networks during training.</p></section>'''
     contacts = [('CV','manuelpaez_curriculum_vitae.pdf'),('Google Scholar','https://scholar.google.com/citations?user=C5Fel-sAAAAJ&hl=en'),('GitHub','https://github.com/manuelpaeza'),('LinkedIn','https://www.linkedin.com/in/manuelpaeza/'),('X','https://x.com/manuel_paeza')]
     home = '<div class="main-column">'+bio+'<section><h2>Selected Publications</h2>'+listing(papers,paper)+'<p>'+link('All publications →','publications.html')+'</p></section>'
+    home += current_research('Current Research')
     home += '<section><h2>Teaching</h2><ul class="teaching"><li>Course Assistant, CS 6998: Algorithms for Massive Data · '+link('Fall 2025','https://www.cs.columbia.edu/~andoni/algoF25/index.html')+'</li><li>Course Assistant, CS 4995: Randomized Algorithms · Fall 2024</li></ul></section>'
     home += '<section><h2>Selected Course Projects</h2>'+listing(projects[:3],project)+'<p>'+link('All projects and lecture notes →','projects.html')+'</p></section>'
     home += '<section><h2>Personal Interests</h2><p>Outside of research, I enjoy reading novels and publications such as Bloomberg, the Financial Times, and The Economist. I also enjoy ballet, opera, and orchestral performances, visiting art galleries and coffee shops, cooking, and staying active through squash, fencing, soccer, running, and tennis.</p></section></div>'
-    home += '<aside class="profile-panel" aria-label="Profile and contact"><img class="profile-photo" src="manuelpaez_profilepic_november2025.jpg" alt="Portrait of Manuel Paez"><div class="contact-links">'+' '.join(link(t,u) for t,u in contacts)+'</div><p class="contact-email">'+link('manuel.paez@columbia.edu','mailto:manuel.paez@columbia.edu')+'</p></aside>'
+    home += '<aside class="profile-panel" aria-label="Profile and contact"><img class="profile-photo" src="manuelpaez_profilepic_november2025.jpg" alt="Portrait of Manuel Paez"><div class="contact-links">'+' '.join(link(t,u,t) for t,u in contacts)+'</div><p class="contact-email">'+link('manuel.paez@columbia.edu','mailto:manuel.paez@columbia.edu','Email')+'</p></aside>'
     page('index.html','Manuel Paez — Computer Science Research','Manuel Paez: theoretical computer science, high-dimensional probability, statistical mechanics, and machine learning.',home,True)
     pubs=''
     for category in dict.fromkeys(p[0] for p in papers): pubs+='<section><h2>'+category+'</h2>'+listing([p for p in papers if p[0]==category],paper)+'</section>'
     page('publications.html','Publications — Manuel Paez','Research papers, workshop publications, and manuscripts in preparation by Manuel Paez.',pubs)
-    page('projects.html','Course Projects and Lecture Notes — Manuel Paez','Course reports and scribed lecture notes in algorithms, probability, and machine learning.','<section><h2>Course Projects</h2>'+listing(projects,project)+'</section><section><h2>Lecture Notes</h2>'+listing(notes,project)+'</section>')
+    page('projects.html','Research, Course Projects and Lecture Notes — Manuel Paez',
+         'Independent research, course reports, and scribed lecture notes in algorithms, probability, and machine learning.',
+         current_research('Independent Research')+'<section><h2>Course Projects</h2>'+listing(projects,project)+'</section><section><h2>Lecture Notes</h2>'+listing(notes,project)+'</section>')
     code_entries=[
      ('CaImAn: Calcium and Voltage Imaging Analysis','Migrated deep-learning training, inference, and pretrained weights from TensorFlow to PyTorch. Reintegrated scalable calcium- and voltage-imaging analysis workflows and evaluated models using HPC infrastructure.', [('Code','https://github.com/flatironinstitute/CaImAn'),('Documentation','https://caiman.readthedocs.io/en/latest/'),('Release','https://github.com/flatironinstitute/CaImAn/releases/tag/v1.13.0'),('Fork','https://github.com/manuelpaeza/CaImAn')]),
      ('NeuTorch: Neuron Boundary Segmentation','Extended NeuTorch with a supervised IsoRSUNet architecture for electron-microscopy connectome segmentation. Evaluated the model on 2.1 billion annotated voxels from three wasp specimens, reducing Rand-based split error by up to 52% relative to baseline.', [('Code','https://github.com/image-infomatics/neutorch'),('Fork','https://github.com/manuelpaeza/neutorch')]),
@@ -109,8 +158,8 @@ def main(preview=False):
      ('Assembly Calculus / Assemblies','Simulated project, associate, and merge operations on neuronal populations with Hebbian plasticity and inhibition. The experiments follow Papadimitriou et al.’s “Brain computation by assemblies of neurons” (PNAS, 2020).', [('Code','https://github.com/manuelpaeza/assemblies'),('Original paper','https://www.pnas.org/content/117/25/15603')]),
      ('Quantum Pattern Detection in Gravitational-Wave Data','Developed Python/Qiskit circuits using amplitude encoding and quantum-based signal-to-noise ratio estimators. Evaluated quantum and classical estimators on gravitational-wave data.', [('Code','https://github.com/manuelpaeza/quantum_pattern_algorithm')])
     ]
-    code='<section><h2>Code</h2>'
-    for title,desc,links in code_entries: code+='<article class="code-entry"><h3>'+escape(title)+'</h3><p>'+escape(desc)+'</p><p class="entry-links">'+' '.join(link('['+t+']',u) for t,u in links)+'</p></article>'
+    code=implementations()+'<section><h2>Research Software and Previous Contributions</h2>'
+    for title,desc,links in code_entries: code+='<article class="code-entry"><h3>'+escape(title)+'</h3><p>'+escape(desc)+'</p><p class="entry-links">'+' '.join(resource_link(t,u) for t,u in links)+'</p></article>'
     page('code.html','Code — Manuel Paez','Research software and computational projects by Manuel Paez.',code+'</section>')
     page('cv.html','Curriculum Vitae — Manuel Paez','Download Manuel Paez’s current curriculum vitae.','<section><h2>Curriculum Vitae</h2><p>Continue to '+link('the current CV (PDF)','manuelpaez_curriculum_vitae.pdf')+'.</p></section>',redirect='manuelpaez_curriculum_vitae.pdf')
     page('blog.html','Writing — Manuel Paez','Writing by Manuel Paez.','<section><h2>Writing</h2><p>Read my writing on '+link('Substack','https://substack.com/@manuelpaez')+'.</p></section>',redirect='https://substack.com/@manuelpaez')

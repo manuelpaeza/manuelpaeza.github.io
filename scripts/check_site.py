@@ -100,9 +100,11 @@ for group in resource_groups:
         for resource in section['resources']:
             assert disclosures.hrefs.count(resource['url']) == 1, resource['url']
             assert escape(resource['title']) in ml_html
-for category in ml_notes.CATEGORIES:
+for category in (*ml_notes.CATEGORIES, *ml_notes.ALIASES, 'technical-notes'):
     assert f'id="{category}"' in ml_html
-assert 'not completed research or published results' in ml_html
+assert re.findall(r'<section aria-labelledby="([^"]+)">', ml_html) == [*ml_notes.CATEGORIES, 'resources']
+assert 'projects.html#learning-to-infer' in ml_html
+assert 'id="learning-to-infer"' in (ROOT/'projects.html').read_text()
 assert '_templates' not in ml_html and '_preview' not in ml_html
 for e in ml_notes.load_entries(ROOT):
     assert ml_notes.article_path(e) in ml_html

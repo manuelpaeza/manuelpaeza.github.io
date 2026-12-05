@@ -5,27 +5,30 @@ from datetime import date
 from html import escape
 
 CATEGORIES = {
-    'pretraining': 'Pretraining and Scaling Laws',
+    'pretraining': 'Language Model Pretraining',
     'optimization': 'Optimization and Learning Dynamics',
     'architectures': 'Model Architectures and Algorithms',
-    'generalization': 'Generalization and Feature Learning',
-    'inference-and-sampling': 'Statistical Inference and Sampling',
-    'ml-systems': 'ML Systems and Computational Efficiency',
-    'reinforcement-learning': 'Post-Training and Reinforcement Learning',
+    'generalization': 'Statistical Learning and Feature Learning',
+    'model-cognition': 'Model Cognition and Emergent Computation',
+    'inference-and-sampling': 'Sampling, Generative Models and Post-Training',
+    'training-reports': 'Training Reports and Experiments',
 }
-DIRECTIONS = [
-    'Multimode Optimization Across Neural Network Architectures',
-    'Optimization Dynamics and Feature Learning',
-    'Hyperparameter Transfer Across Model Scales',
-    'Statistical and Algorithmic Generalization in Transformers',
-    'Sampling Efficiency in Generative and Reasoning Models',
-]
+
+# Group older categories without changing their article paths or fragment links.
+ALIASES = {
+    'ml-systems': 'pretraining',
+    'research': 'model-cognition',
+    'reinforcement-learning': 'inference-and-sampling',
+}
+
+def section_for(category):
+    return ALIASES.get(category, category)
 
 def load_entries(root):
     entries = json.loads((root / 'ml-notes/entries.json').read_text())
     paths, report_ids = set(), set()
     for entry in entries:
-        assert entry['category'] in {*CATEGORIES, 'training-reports', 'research'}
+        assert section_for(entry['category']) in CATEGORIES
         assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', entry['slug'])
         assert entry['title'].strip() and entry['description'].strip()
         assert date.fromisoformat(entry['updated']) >= date.fromisoformat(entry['published'])
@@ -55,7 +58,7 @@ def entry_links(entry, link, prefix=''):
                     for label, url in entry.get('links', []))
 
 def listing(entries, category, link):
-    selected = sorted((e for e in entries if e['category'] == category), key=lambda e: e['published'], reverse=True)
+    selected = sorted((e for e in entries if section_for(e['category']) == category), key=lambda e: e['published'], reverse=True)
     if not selected:
         return ''
     items = []
@@ -113,30 +116,35 @@ def resource_group(group, link, level=4):
 def landing(entries, resources, link):
     parts = ['''<div class="ml-notebook">
 <header class="notebook-intro"><h2>ML Research Notes</h2>
-<p>This page contains a collection of mathematical notes, training reports, and research investigations into the foundations of modern deep learning, with an emphasis on language model pretraining, optimization and learning dynamics, model architectures, and generalization.</p>
-<p>I am particularly interested in understanding these topics through the lens of algorithms, high-dimensional probability, random optimization, and statistical inference, combining mathematical analysis with controlled empirical experiments.</p></header>
-<section aria-labelledby="training-reports"><h3 id="training-reports">I. Training Reports &amp; Experiments</h3>
-<p>A collection of empirical investigations into language model training, including training configurations, optimization experiments, architectural ablations, scaling behavior, and reproducible results.</p>''']
-    parts.append(listing(entries, 'training-reports', link) or '<p class="metadata">No training reports published yet.</p>')
-    parts.append('''</section><section aria-labelledby="technical-notes"><h3 id="technical-notes">II. Mathematical &amp; Technical Notes</h3>
-<p>The notes will include mathematical derivations, algorithmic analysis, implementation details, literature discussions, and empirical observations.</p>''')
-    if not any(e['category'] in CATEGORIES for e in entries):
-        parts.append('<p class="metadata">No technical notes published yet. Future notes will be organized by the following topics.</p>')
-    for slug, title in CATEGORIES.items():
-        parts.append(f'<div class="note-category"><h4 id="{slug}">{escape(title)}</h4>{listing(entries, slug, link)}</div>')
-    parts.append('''</section><section aria-labelledby="research"><h3 id="research">III. Research Investigations</h3>
-<p>A section dedicated to ongoing independent theoretical and empirical research projects in modern machine learning.</p>''')
-    parts.append(listing(entries, 'research', link))
-    parts.append('<p>Prospective research directions include the following. These are potential future investigations, not completed research or published results.</p><ul class="notebook-list">')
-    parts.extend(f'<li>{escape(title)}</li>' for title in DIRECTIONS)
-    parts.append('''</ul></section><section aria-labelledby="resources"><h3 id="resources">IV. Selected Resources</h3>
+<p>This notebook covers the mathematical foundations of modern deep learning. The first seven sections describe topics for future notes and experiments. The final section collects external resources.</p>
+<p>I am particularly interested in understanding these topics through the lens of algorithms, high-dimensional probability, random optimization, and statistical inference, combining mathematical analysis with controlled empirical experiments.</p></header>''']
+    topics = {
+        'pretraining': 'Autoregressive objectives, scaling laws, initialization, training stability, and computational efficiency.',
+        'optimization': 'How optimizer choice, curvature, and the spectrum of the Hessian shape neural network training.',
+        'architectures': 'Attention mechanisms, transformer architectures, inductive biases, and efficient inference.',
+        'generalization': 'High-dimensional statistical inference, generalization, and the conditions under which neural networks learn features or behave like kernel methods.',
+        'model-cognition': f'In {link("Learning to Infer", "projects.html#learning-to-infer")}, I study which inference algorithms transformers acquire during training and how to identify and test these computations in learned representations.',
+        'inference-and-sampling': 'Sampling and inference in high dimensions, diffusion models, reinforcement learning, and language model post-training.',
+        'training-reports': 'Training configurations, architectural ablations, and reproducible experiments in language model training.',
+    }
+    numerals = ('I', 'II', 'III', 'IV', 'V', 'VI', 'VII')
+    for index, slug in enumerate(CATEGORIES):
+        anchors = [old for old, current in ALIASES.items() if current == slug]
+        if slug == 'pretraining':
+            anchors.append('technical-notes')
+        parts.append(f'<section aria-labelledby="{slug}">')
+        parts.extend(f'<span id="{anchor}"></span>' for anchor in anchors)
+        parts.append(f'<h3 id="{slug}">{numerals[index]}. {escape(CATEGORIES[slug])}</h3><p>{topics[slug]}</p>')
+        parts.append(listing(entries, slug, link))
+        parts.append('</section>')
+    parts.append('''<section aria-labelledby="resources"><h3 id="resources">VIII. Selected Resources</h3>
 <p>An evolving collection of courses, lecture notes, monographs, research papers, technical reports, and implementations on the mathematical, algorithmic, and empirical foundations of modern deep learning.</p>''')
     parts.extend(resource_group(group, link) for group in resources)
     parts.append('</section></div>')
     return '\n'.join(parts)
 
 def article(entry, body, link):
-    label = entry.get('report_id') or CATEGORIES.get(entry['category'], 'Research Investigation')
+    label = entry.get('report_id') or CATEGORIES[section_for(entry['category'])]
     return (f'<article class="ml-article"><p>{link("Back to ML Research Notes", "../../ml-notes.html")}</p>'
             f'<header class="article-heading"><p class="metadata">{escape(label)}</p>'
             f'<h2>{escape(entry["title"])}</h2><p class="metadata">{dates(entry)}</p>'

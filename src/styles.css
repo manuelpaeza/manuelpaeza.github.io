@@ -135,12 +135,21 @@ p { margin: 0 0 14px; }
 .entry p { margin: 3px 0 0; }
 .authors, .metadata, .entry-links { font-size: 14px; line-height: 1.55; }
 .metadata { color: var(--color-secondary); }
+.link-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 6px;
+  vertical-align: -0.15em;
+  fill: currentColor;
+}
 .entry-links a { display: inline-block; margin-right: 8px; }
 .entry-links:empty { display: none; }
 strong { font-weight: 600; }
 .profile-panel { text-align: center; }
 .profile-photo { width: 100%; max-width: 280px; height: auto; border-radius: 8px; display: block; margin: 0 auto 20px; }
-.contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+.contact-links { font-size: 14px; text-wrap: balance; margin: -3px -5px; }
+.contact-links a { display: inline-block; margin: 3px 5px; }
 .contact-email { font-size: 14px; margin-top: 14px; overflow-wrap: anywhere; }
 .teaching { padding-left: 20px; list-style: disc; }
 .teaching li { margin-bottom: 8px; }
@@ -190,7 +199,6 @@ strong { font-weight: 600; }
   font-weight: 500;
   margin: 0 0 6px;
 }
-.note-category { margin: 10px 0; }
 .ml-notebook .resource-group { margin: 10px 0; }
 .ml-notebook .resource-group summary { cursor: pointer; }
 .ml-notebook .resource-group summary:focus-visible {

@@ -833,6 +833,15 @@ p {
   color: var(--color-secondary);
 }
 
+.link-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 6px;
+  vertical-align: -0.15em;
+  fill: currentColor;
+}
+
 .entry-links a {
   display: inline-block;
   margin-right: 8px;
@@ -860,11 +869,14 @@ strong {
 }
 
 .contact-links {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px 14px;
   font-size: 14px;
+  text-wrap: balance;
+  margin: -3px -5px;
+}
+
+.contact-links a {
+  display: inline-block;
+  margin: 3px 5px;
 }
 
 .contact-email {
@@ -994,10 +1006,6 @@ strong {
   font-size: 16px;
   font-weight: 500;
   margin: 0 0 6px;
-}
-
-.note-category {
-  margin: 10px 0;
 }
 
 .ml-notebook .resource-group {
