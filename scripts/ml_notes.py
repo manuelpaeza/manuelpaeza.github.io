@@ -116,8 +116,7 @@ def resource_group(group, link, level=4):
 def landing(entries, resources, link):
     parts = ['''<div class="ml-notebook">
 <header class="notebook-intro"><h2>ML Research Notes</h2>
-<p>This notebook covers the mathematical foundations of modern deep learning. The first seven sections describe topics for future notes and experiments. The final section collects external resources.</p>
-<p>I am particularly interested in understanding these topics through the lens of algorithms, high-dimensional probability, random optimization, and statistical inference, combining mathematical analysis with controlled empirical experiments.</p></header>''']
+<p>This notebook covers the mathematical foundations of modern deep learning. The first seven sections describe topics for future notes and experiments. The final section collects external resources.</p></header>''']
     topics = {
         'pretraining': 'Autoregressive objectives, scaling laws, initialization, training stability, and computational efficiency.',
         'optimization': 'How optimizer choice, curvature, and the spectrum of the Hessian shape neural network training.',
