@@ -111,7 +111,7 @@ def current_research(heading):
 <ul class="bibliography">
 <li class="entry" id="learning-to-infer"><h3>Learning to Infer: Statistical Foundations of Emergent Computation in Transformers</h3>
 <p class="metadata">Independent research · December 2026 – Present</p>
-<p>Investigating the statistical and optimization principles that determine which inference algorithms transformers acquire during training. This project combines ideas from high-dimensional statistical inference, feature learning, and learning dynamics with controlled experiments and mechanistic analysis of learned representations.</p></li>
+<p>Investigating the statistical and optimization principles that determine which inference algorithms transformers acquire during training.</p></li>
 <li class="entry" id="ising-embeddings"><h3>{escape(title)}</h3>
 <p class="metadata">Joint work with Alexandr Andoni · {escape(status)}</p>
 <p>We investigate how functional inequalities and weak dependence can be used to embed Ising disagreement metrics in low-dimensional ℓ₁ spaces.</p></li>
@@ -136,7 +136,7 @@ def main(preview=False):
     bio = f'''<section aria-labelledby="introduction"><h2 id="introduction">Introduction</h2>
     <p>Hello! I am a final-year M.S. student in Computer Science at Columbia University, where I am advised by {link('Alexandr Andoni','https://www.cs.columbia.edu/~andoni/')} and {link('Dmitri “Mitya” Chklovskii','https://neural-circuits-and-algorithms.github.io/')}. I previously earned B.A. degrees in Computer Science and Mathematics from {link('Columbia University','https://www.columbia.edu/')}.</p>
     <p>My research interests are in theoretical computer science, high-dimensional probability, statistical mechanics, and machine learning. I am especially interested in the computational barriers and algorithmic thresholds that arise in high-dimensional random optimization and sampling problems.</p>
-    <p>More recently, I have been interested in applying ideas from high-dimensional statistics, probability, and random optimization to understand the foundations of modern machine learning, particularly feature learning, learning dynamics, and the emergence of internal computational mechanisms in neural networks during training.</p></section>'''
+    <p>More recently, I have been interested in applying ideas from high-dimensional statistics, probability, theoretical computer science, and random optimization to understand learning dynamics and the emergence of internal computational mechanisms in neural networks during training.</p></section>'''
     contacts = [('CV','manuelpaez_curriculum_vitae.pdf'),('Google Scholar','https://scholar.google.com/citations?user=C5Fel-sAAAAJ&hl=en'),('GitHub','https://github.com/manuelpaeza'),('LinkedIn','https://www.linkedin.com/in/manuelpaeza/'),('X','https://x.com/manuel_paeza')]
     home = '<div class="main-column">'+bio+'<section><h2>Selected Publications</h2>'+listing(papers,paper)+'<p>'+link('All publications →','publications.html')+'</p></section>'
     home += current_research('Current Research')
