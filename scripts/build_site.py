@@ -119,17 +119,15 @@ def current_research(heading):
 
 def implementations():
     collection = 'https://www.deep-ml.com/collections/Becoming%20an%20AI%20Researcher'
-    return f'''<section><h2>Modern Machine Learning Implementations</h2>
-<article class="code-entry"><h3>Deep Learning and Machine Learning from Scratch</h3>
+    return f'''<section><h2>Machine Learning Research and Engineering</h2>
+<article class="code-entry"><h3>Machine Learning Research Engineering</h3>
 <p class="metadata">Ongoing</p>
-<p>I am working through implementations of mathematical methods, classical machine learning algorithms, and neural networks using exercises from Deep-ML.</p>
+<p>Mathematical derivations and implementations of machine learning algorithms, with an emphasis on model architectures, pretraining, optimization, and inference.</p>
 <p class="entry-links">{resource_link('Code', 'https://github.com/manuelpaeza/ml-research-engineering-practice')} {link('Deep-ML — Becoming an AI Researcher', collection, 'Course')}</p></article>
-<article class="code-entry"><h3>Language Modeling and Transformers from Scratch</h3>
-<p class="metadata">Planned implementations</p>
-<p>I plan to build a GPT-style transformer in PyTorch, from causal self-attention and decoder blocks to autoregressive training and inference.</p></article>
-<article class="code-entry"><h3>Optimization Algorithms and Training Dynamics</h3>
-<p class="metadata">Planned experiments</p>
-<p>I plan to implement SGD, AdamW, and Muon in a common training pipeline and compare how optimizer choice and learning-rate schedules affect training dynamics.</p></article>
+<article class="code-entry"><h3>Machine Learning Research Lab</h3>
+<p class="metadata">Ongoing</p>
+<p>Computational experiments and reproductions of results from the machine learning literature, with an emphasis on learning dynamics, optimization, feature learning, and generalization.</p>
+<p class="entry-links">{resource_link('Code', 'https://github.com/manuelpaeza/ml-research-lab')}</p></article>
 </section>'''
 
 def main(preview=False):
