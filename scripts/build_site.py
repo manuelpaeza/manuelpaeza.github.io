@@ -119,7 +119,7 @@ def current_research(heading):
 
 def implementations():
     collection = 'https://www.deep-ml.com/collections/Becoming%20an%20AI%20Researcher'
-    return f'''<section><h2>Machine Learning Research and Engineering</h2>
+    return f'''<section><h2>Machine Learning Research</h2>
 <article class="code-entry"><h3>Machine Learning Research Engineering</h3>
 <p class="metadata">Ongoing</p>
 <p>Mathematical derivations and implementations of machine learning algorithms, with an emphasis on model architectures, pretraining, optimization, and inference.</p>
