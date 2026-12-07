@@ -115,14 +115,14 @@ def resource_group(group, link, level=4):
 
 def landing(entries, resources, link):
     parts = ['''<div class="ml-notebook">
-<header class="notebook-intro"><h2>ML Research Notes</h2>
+<header class="notebook-intro"><h2>Research Notes</h2>
 <p>This notebook covers the mathematical foundations of modern deep learning. The first seven sections describe topics for future notes and experiments. The final section collects external resources.</p></header>''']
     topics = {
         'pretraining': 'Autoregressive objectives, scaling laws, initialization, training stability, and computational efficiency.',
         'optimization': 'How optimizer choice, curvature, and the spectrum of the Hessian shape neural network training.',
         'architectures': 'Attention mechanisms, transformer architectures, inductive biases, and efficient inference.',
         'generalization': 'High-dimensional statistical inference, generalization, and the conditions under which neural networks learn features or behave like kernel methods.',
-        'model-cognition': f'In {link("Learning to Infer", "projects.html#learning-to-infer")}, I study which inference algorithms transformers acquire during training and how to identify and test these computations in learned representations.',
+        'model-cognition': f'In {link("Learning to Infer", "code.html#learning-to-infer")}, I study which inference algorithms transformers acquire during training and how to identify and test these computations in learned representations.',
         'inference-and-sampling': 'Sampling and inference in high dimensions, diffusion models, reinforcement learning, and language model post-training.',
         'training-reports': 'Training configurations, architectural ablations, and reproducible experiments in language model training.',
     }
@@ -144,7 +144,7 @@ def landing(entries, resources, link):
 
 def article(entry, body, link):
     label = entry.get('report_id') or CATEGORIES[section_for(entry['category'])]
-    return (f'<article class="ml-article"><p>{link("Back to ML Research Notes", "../../ml-notes.html")}</p>'
+    return (f'<article class="ml-article"><p>{link("Back to Research Notes", "../../ml-notes.html")}</p>'
             f'<header class="article-heading"><p class="metadata">{escape(label)}</p>'
             f'<h2>{escape(entry["title"])}</h2><p class="metadata">{dates(entry)}</p>'
             f'<p>{escape(entry["description"])}</p><p class="metadata">Topics: {escape(", ".join(entry["topics"]))}</p>'
@@ -157,7 +157,7 @@ ARTICLE_SCRIPTS = '''<script src="../../ml-notes/article.js?v=20261124" defer></
 
 def build(root, page, link, preview=False):
     entries = load_entries(root)
-    page('ml-notes.html', 'ML Research Notes — Manuel Paez',
+    page('ml-notes.html', 'Research Notes — Manuel Paez',
          'Mathematical notes, training reports, and research investigations into modern deep learning.', landing(entries, load_resources(root), link))
     for e in entries:
         page(article_path(e), e['title'] + ' — Manuel Paez', e['description'],

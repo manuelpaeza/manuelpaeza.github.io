@@ -6,13 +6,22 @@ import re
 from urllib.parse import urlsplit, unquote
 ROOT=Path(__file__).resolve().parents[1]
 VOID=set('area base br col embed hr img input link meta param source track wbr'.split())
+EXPECTED_NAV = [
+    ('Home', 'index.html'),
+    ('Publications', 'publications.html'),
+    ('Academic Projects', 'projects.html'),
+    ('Code', 'code.html'),
+    ('Research Notes', 'ml-notes.html'),
+    ('CV', 'manuelpaez_curriculum_vitae.pdf'),
+]
+
 class Check(HTMLParser):
     def __init__(self,path):
         super().__init__(convert_charrefs=True); self.path=path; self.nav=[]; self.in_nav=False; self.stack=[]; self.ids=set(); self.fragments=[]; self.h1=0; self.meta={}; self.links=[]; self.current=[]
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag=='nav': self.in_nav=True
-        if tag=='a' and self.in_nav: self.nav.append(a.get('href'))
+        if tag=='a' and self.in_nav: self.nav.append(('', a.get('href')))
         if tag not in VOID: self.stack.append(tag)
         if tag=='h1': self.h1+=1
         if tag=='meta': self.meta[a.get('name',a.get('property',''))]=a.get('content','')
@@ -30,6 +39,10 @@ class Check(HTMLParser):
             if not u.scheme and not u.netloc:
                 if u.path: assert ((ROOT if u.path.startswith('/') else self.path.parent)/unquote(u.path).lstrip('/')).is_file(), (self.path,a[attr])
                 elif u.fragment: self.fragments.append(u.fragment)
+    def handle_data(self, data):
+        if self.in_nav and 'a' in self.stack:
+            label, href = self.nav[-1]
+            self.nav[-1] = (label + data, href)
     def handle_endtag(self,tag):
         if tag=='nav': self.in_nav=False
         assert self.stack and self.stack.pop()==tag, (self.path,tag,'incorrect nesting')
@@ -50,7 +63,7 @@ for path in paths:
     if path.parent == ROOT and path.name in ['index.html','publications.html','projects.html','code.html','ml-notes.html']:
         assert p.current==[path.name]
     prefix = '../' * (len(path.relative_to(ROOT).parts) - 1)
-    assert p.nav == [prefix + target for target in ['index.html', 'publications.html', 'projects.html', 'ml-notes.html', 'code.html', 'manuelpaez_curriculum_vitae.pdf']], (path, p.nav)
+    assert p.nav == [(label, prefix + target) for label, target in EXPECTED_NAV], (path, p.nav)
     if prefix: assert p.current == [prefix + 'ml-notes.html']
     assert not any('fonts.googleapis.com' in a.get('href','') or 'fonts.gstatic.com' in a.get('href','') for a in p.links)
     print('PASS',path.name)
@@ -105,8 +118,29 @@ for group in resource_groups:
 for category in (*ml_notes.CATEGORIES, *ml_notes.ALIASES, 'technical-notes'):
     assert f'id="{category}"' in ml_html
 assert re.findall(r'<section aria-labelledby="([^"]+)">', ml_html) == [*ml_notes.CATEGORIES, 'resources']
-assert 'projects.html#learning-to-infer' in ml_html
-assert 'id="learning-to-infer"' in (ROOT/'projects.html').read_text()
+assert 'code.html#learning-to-infer' in disclosures.hrefs
+home = (ROOT/'index.html').read_text()
+projects = (ROOT/'projects.html').read_text()
+code = (ROOT/'code.html').read_text()
+assert '<h2>Current Research</h2>' in home
+assert '<h2>Current Research Project</h2>' in projects
+assert 'id="ising-embeddings"' in home and 'id="ising-embeddings"' in projects
+assert 'id="learning-to-infer"' in home and 'id="learning-to-infer"' in code
+assert 'id="learning-to-infer"' not in projects
+assert build_site.learning_to_infer('h3') in home
+assert re.findall(r'<h2>(.*?)</h2>', code) == [
+    'Machine Learning Research and Engineering', 'Research Software and Previous Contributions'
+]
+subsections = re.findall(r'<section class="code-subsection">\s*<h3>(.*?)</h3>(.*?)</section>', code, re.S)
+assert [heading for heading, _ in subsections] == [
+    'I. Machine Learning Research', 'II. Machine Learning Engineering and Research Lab'
+]
+research, lab = [body for _, body in subsections]
+assert build_site.learning_to_infer('h4') in research
+assert re.findall(r'<h4>(.*?)</h4>', lab) == [
+    'Machine Learning Research Engineering', 'Machine Learning Research Lab'
+]
+assert 'Planned experiments' in lab and lab.count('<li>') == 3
 assert '_templates' not in ml_html and '_preview' not in ml_html
 for e in ml_notes.load_entries(ROOT):
     assert ml_notes.article_path(e) in ml_html
