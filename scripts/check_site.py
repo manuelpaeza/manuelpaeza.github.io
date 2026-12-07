@@ -41,7 +41,9 @@ for path in paths:
     assert '<title>' in s and 'name="description"' in s and 'rel="canonical"' in s
     assert 'polyfill.io' not in s and 'font-[Open_Sans]' not in s
     canonical=[a['href'] for a in p.links if a.get('rel')=='canonical']
-    assert canonical==['https://manuelpaeza.github.io/'+path.relative_to(ROOT).as_posix()]
+    relative_path = path.relative_to(ROOT).as_posix()
+    expected_path = '' if relative_path == 'index.html' else relative_path
+    assert canonical == ['https://manuelpaeza.github.io/' + expected_path]
     assert p.meta['og:url']==canonical[0]
     assert p.meta['og:description']==p.meta['description']
     assert '<title>'+escape(p.meta['og:title'])+'</title>' in s
