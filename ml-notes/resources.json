@@ -15,10 +15,6 @@
         "url": "https://web.stanford.edu/class/msande319/"
       },
       {
-        "title": "Alexandr Andoni and Edo Liberty — Algorithms in Large Language Models",
-        "url": "https://edoliberty.com/algorithms-in-large-language-models/"
-      },
-      {
         "title": "Kaifeng Lyu — Large Language Models from Scratch: Theory and Practice",
         "url": "https://kaifeng.ac/llms-from-scratch/2025/"
       },
@@ -30,7 +26,8 @@
         "title": "Stanford CS 224N — Natural Language Processing with Deep Learning",
         "url": "https://web.stanford.edu/class/cs224n/"
       }
-    ]
+    ],
+    "subject": "machine-learning-and-deep-learning-theory"
   },
   {
     "title": "Optimization and High-Dimensional Training Dynamics",
@@ -65,11 +62,6 @@
         "attribution": "Léon Bottou, Frank E. Curtis, Jorge Nocedal"
       },
       {
-        "title": "Convex Optimization: Algorithms and Complexity",
-        "url": "https://arxiv.org/abs/1405.4980",
-        "attribution": "Sébastien Bubeck"
-      },
-      {
         "title": "Stanford EE364B — Advanced Optimization",
         "url": "https://web.stanford.edu/class/ee364b/lectures.html"
       },
@@ -85,7 +77,8 @@
         "title": "Stephan Wojtowytsch — Optimization for Deep Learning",
         "url": "https://www.swojtowytsch.com/teaching/689-deep-learning/optimization-for-deep-learning"
       }
-    ]
+    ],
+    "subject": "machine-learning-and-deep-learning-theory"
   },
   {
     "title": "Mathematical Foundations of Deep Learning",
@@ -138,7 +131,8 @@
         "title": "Ioannis Mitliagkas — Theoretical Principles for Deep Learning (Winter 2027)",
         "url": "https://mitliagkas.github.io/ift6169-2027/"
       }
-    ]
+    ],
+    "subject": "machine-learning-and-deep-learning-theory"
   },
   {
     "title": "PyTorch and Implementation",
@@ -175,7 +169,8 @@
         "title": "GPU MODE — GPU Programming and Performance Lectures",
         "url": "https://github.com/gpu-mode/lectures"
       }
-    ]
+    ],
+    "subject": "machine-learning-and-deep-learning-theory"
   },
   {
     "title": "Empirical Training and Experimental Methodology",
@@ -209,7 +204,8 @@
         "title": "NanoGPT Speedrun",
         "url": "https://github.com/KellerJordan/modded-nanogpt"
       }
-    ]
+    ],
+    "subject": "machine-learning-and-deep-learning-theory"
   },
   {
     "title": "High-Dimensional Statistics and Statistical Mechanics",
@@ -242,7 +238,8 @@
         "title": "Kevin Murphy — Probabilistic Machine Learning",
         "url": "https://probml.github.io/pml-book/"
       }
-    ]
+    ],
+    "subject": "probability-and-statistics"
   },
   {
     "title": "Neural Architectures and Algorithmic Theory",
@@ -251,11 +248,6 @@
         "title": "A mathematical perspective on Transformers",
         "url": "https://arxiv.org/abs/2312.10794",
         "attribution": "Borjan Geshkovski et al."
-      },
-      {
-        "title": "Formal Algorithms for Transformers",
-        "url": "https://arxiv.org/abs/2207.09238",
-        "attribution": "Mary Phuong, Marcus Hutter"
       },
       {
         "title": "The Annotated Transformer",
@@ -273,7 +265,8 @@
         "title": "Stanford CS 25 — Transformers United",
         "url": "https://web.stanford.edu/class/cs25/"
       }
-    ]
+    ],
+    "subject": "machine-learning-and-deep-learning-theory"
   },
   {
     "title": "Industry Pretraining and Training Systems",
@@ -322,7 +315,8 @@
         "title": "Hugging Face — Nanotron",
         "url": "https://github.com/huggingface/nanotron"
       }
-    ]
+    ],
+    "subject": "machine-learning-and-deep-learning-theory"
   },
   {
     "title": "Model Technical Reports",
@@ -370,7 +364,8 @@
         "url": "https://arxiv.org/abs/2205.01068",
         "attribution": "Susan Zhang et al."
       }
-    ]
+    ],
+    "subject": "machine-learning-and-deep-learning-theory"
   },
   {
     "title": "Post-Training, Reinforcement Learning, and Generative Modeling",
@@ -407,7 +402,8 @@
         "title": "Hugging Face — TRL",
         "url": "https://github.com/huggingface/trl"
       }
-    ]
+    ],
+    "subject": "machine-learning-and-deep-learning-theory"
   },
   {
     "title": "Foundational and Research Papers",
@@ -577,6 +573,27 @@
           }
         ]
       }
-    ]
+    ],
+    "subject": "machine-learning-and-deep-learning-theory"
+  },
+  {
+    "title": "Algorithms and Complexity",
+    "resources": [
+      {
+        "title": "Alexandr Andoni and Edo Liberty — Algorithms in Large Language Models",
+        "url": "https://edoliberty.com/algorithms-in-large-language-models/"
+      },
+      {
+        "title": "Convex Optimization: Algorithms and Complexity",
+        "url": "https://arxiv.org/abs/1405.4980",
+        "attribution": "Sébastien Bubeck"
+      },
+      {
+        "title": "Formal Algorithms for Transformers",
+        "url": "https://arxiv.org/abs/2207.09238",
+        "attribution": "Mary Phuong, Marcus Hutter"
+      }
+    ],
+    "subject": "theoretical-computer-science"
   }
 ]

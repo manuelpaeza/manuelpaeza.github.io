@@ -4,6 +4,23 @@ import re
 from datetime import date
 from html import escape
 
+INTRODUCTION = (
+    'A collection of expository notes, mathematical derivations, and research explorations '
+    'in machine learning, probability, statistics, and theoretical computer science.'
+)
+
+# The order here defines both the contents and the sections on the page.
+SUBJECTS = {
+    'machine-learning-and-deep-learning-theory': (
+        'Machine Learning and Deep Learning Theory',
+        ('pretraining', 'optimization', 'architectures', 'model-cognition', 'training-reports'),
+    ),
+    'probability-and-statistics': (
+        'Probability and Statistics', ('generalization', 'inference-and-sampling'),
+    ),
+    'theoretical-computer-science': ('Theoretical Computer Science', ()),
+}
+
 CATEGORIES = {
     'pretraining': 'Language Model Pretraining',
     'optimization': 'Optimization and Learning Dynamics',
@@ -28,7 +45,7 @@ def load_entries(root):
     entries = json.loads((root / 'ml-notes/entries.json').read_text())
     paths, report_ids = set(), set()
     for entry in entries:
-        assert section_for(entry['category']) in CATEGORIES
+        assert section_for(entry['category']) in CATEGORIES or entry['category'] in SUBJECTS
         assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', entry['slug'])
         assert entry['title'].strip() and entry['description'].strip()
         assert date.fromisoformat(entry['updated']) >= date.fromisoformat(entry['published'])
@@ -57,14 +74,14 @@ def entry_links(entry, link, prefix=''):
     return ' '.join(link('[' + label + ']', url if ':' in url or url.startswith('/') else prefix + url)
                     for label, url in entry.get('links', []))
 
-def listing(entries, category, link):
+def listing(entries, category, link, level=4):
     selected = sorted((e for e in entries if section_for(e['category']) == category), key=lambda e: e['published'], reverse=True)
     if not selected:
         return ''
     items = []
     for e in selected:
         label = (e.get('report_id', '') + ' · ' if e.get('report_id') else '') + e['title']
-        items.append(f'<li class="entry"><h4>{link(label, article_path(e))}</h4>'
+        items.append(f'<li class="entry"><h{level}>{link(label, article_path(e))}</h{level}>'
                      f'<p class="metadata">{dates(e)}</p><p>{escape(e["description"])}</p>'
                      f'<p class="metadata">Topics: {escape(", ".join(e["topics"]))}</p>'
                      f'<p class="entry-links">{entry_links(e, link)}</p></li>')
@@ -89,6 +106,7 @@ def load_resources(root):
                 assert url not in urls, f'Duplicate resource URL: {url}'
                 urls.add(url)
     for group in groups:
+        assert group['subject'] in SUBJECTS
         validate(group)
     return groups
 
@@ -114,9 +132,12 @@ def resource_group(group, link, level=4):
     return '\n'.join(parts)
 
 def landing(entries, resources, link):
-    parts = ['''<div class="ml-notebook">
-<header class="notebook-intro"><h2>Research Notes</h2>
-<p>This notebook covers the mathematical foundations of modern deep learning. The first seven sections describe topics for future notes and experiments. The final section collects external resources.</p></header>''']
+    parts = ['<div class="ml-notebook"><header class="notebook-intro"><h2>Research Notes</h2>',
+             f'<p>{INTRODUCTION}</p>',
+             '<div role="navigation" aria-label="Research Notes sections"><ol class="references">']
+    for subject, (title, _) in SUBJECTS.items():
+        parts.append(f'<li>{link(title, "#" + subject)}</li>')
+    parts.append('</ol></div></header>')
     topics = {
         'pretraining': 'Autoregressive objectives, scaling laws, initialization, training stability, and computational efficiency.',
         'optimization': 'How optimizer choice, curvature, and the spectrum of the Hessian shape neural network training.',
@@ -126,24 +147,33 @@ def landing(entries, resources, link):
         'inference-and-sampling': 'Sampling and inference in high dimensions, diffusion models, reinforcement learning, and language model post-training.',
         'training-reports': 'Training configurations, architectural ablations, and reproducible experiments in language model training.',
     }
-    numerals = ('I', 'II', 'III', 'IV', 'V', 'VI', 'VII')
-    for index, slug in enumerate(CATEGORIES):
-        anchors = [old for old, current in ALIASES.items() if current == slug]
-        if slug == 'pretraining':
-            anchors.append('technical-notes')
-        parts.append(f'<section aria-labelledby="{slug}">')
-        parts.extend(f'<span id="{anchor}"></span>' for anchor in anchors)
-        parts.append(f'<h3 id="{slug}">{numerals[index]}. {escape(CATEGORIES[slug])}</h3><p>{topics[slug]}</p>')
-        parts.append(listing(entries, slug, link))
+    for subject, (title, subtopics) in SUBJECTS.items():
+        parts.append(f'<section aria-labelledby="{subject}"><h3 id="{subject}">{escape(title)}</h3>')
+        parts.append(listing(entries, subject, link))
+        for slug in subtopics:
+            anchors = [old for old, current in ALIASES.items() if current == slug]
+            if slug == 'pretraining':
+                anchors.append('technical-notes')
+            parts.extend(f'<span id="{anchor}"></span>' for anchor in anchors)
+            parts.append(f'<h4 id="{slug}">{escape(CATEGORIES[slug])}</h4>')
+            if slug in topics:
+                parts.append(f'<p>{topics[slug]}</p>')
+            parts.append(listing(entries, slug, link, level=5))
+        groups = [group for group in resources if group['subject'] == subject]
+        if groups:
+            if subject == 'machine-learning-and-deep-learning-theory':
+                parts.append('<h4 id="resources">Selected Resources</h4>'
+                             '<p>An evolving collection of courses, lecture notes, monographs, research papers, technical reports, and implementations on the mathematical, algorithmic, and empirical foundations of modern deep learning.</p>')
+            else:
+                parts.append('<h4>Selected Resources</h4>')
+            parts.extend(resource_group(group, link, level=5) for group in groups)
         parts.append('</section>')
-    parts.append('''<section aria-labelledby="resources"><h3 id="resources">VIII. Selected Resources</h3>
-<p>An evolving collection of courses, lecture notes, monographs, research papers, technical reports, and implementations on the mathematical, algorithmic, and empirical foundations of modern deep learning.</p>''')
-    parts.extend(resource_group(group, link) for group in resources)
-    parts.append('</section></div>')
+    parts.append('</div>')
     return '\n'.join(parts)
 
 def article(entry, body, link):
-    label = entry.get('report_id') or CATEGORIES[section_for(entry['category'])]
+    category = section_for(entry['category'])
+    label = entry.get('report_id') or (SUBJECTS[category][0] if category in SUBJECTS else CATEGORIES[category])
     return (f'<article class="ml-article"><p>{link("Back to Research Notes", "../../ml-notes.html")}</p>'
             f'<header class="article-heading"><p class="metadata">{escape(label)}</p>'
             f'<h2>{escape(entry["title"])}</h2><p class="metadata">{dates(entry)}</p>'
@@ -158,7 +188,7 @@ ARTICLE_SCRIPTS = '''<script src="../../ml-notes/article.js?v=20261124" defer></
 def build(root, page, link, preview=False):
     entries = load_entries(root)
     page('ml-notes.html', 'Research Notes — Manuel Paez',
-         'Mathematical notes, training reports, and research investigations into modern deep learning.', landing(entries, load_resources(root), link))
+         INTRODUCTION, landing(entries, load_resources(root), link))
     for e in entries:
         page(article_path(e), e['title'] + ' — Manuel Paez', e['description'],
              article(e, (root / source_path(e)).read_text(), link), extra_head=ARTICLE_SCRIPTS)

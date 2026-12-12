@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research Notes — Manuel Paez</title>
-<meta name="description" content="Mathematical notes, training reports, and research investigations into modern deep learning.">
+<meta name="description" content="A collection of expository notes, mathematical derivations, and research explorations in machine learning, probability, statistics, and theoretical computer science.">
 <link rel="canonical" href="https://manuelpaeza.github.io/ml-notes.html">
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg">
 <meta property="og:title" content="Research Notes — Manuel Paez">
-<meta property="og:description" content="Mathematical notes, training reports, and research investigations into modern deep learning.">
+<meta property="og:description" content="A collection of expository notes, mathematical derivations, and research explorations in machine learning, probability, statistics, and theoretical computer science.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://manuelpaeza.github.io/ml-notes.html">
 <link rel="preload" href="assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,55 +22,45 @@
 <div class="site-shell">
 <header class="site-header"><h1><a href="index.html">Manuel Paez</a></h1><nav aria-label="Main navigation"><a href="index.html">Home</a> <a href="publications.html">Publications</a> <a href="projects.html">Academic Projects</a> <a href="code.html">Code</a> <a href="ml-notes.html" aria-current="page">Research Notes</a> <a href="manuelpaez_curriculum_vitae.pdf">CV</a></nav></header>
 <main id="main" class="page-content">
-<div class="ml-notebook">
-<header class="notebook-intro"><h2>Research Notes</h2>
-<p>This notebook covers the mathematical foundations of modern deep learning. The first seven sections describe topics for future notes and experiments. The final section collects external resources.</p></header>
-<section aria-labelledby="pretraining">
+<div class="ml-notebook"><header class="notebook-intro"><h2>Research Notes</h2>
+<p>A collection of expository notes, mathematical derivations, and research explorations in machine learning, probability, statistics, and theoretical computer science.</p>
+<div role="navigation" aria-label="Research Notes sections"><ol class="references">
+<li><a href="#machine-learning-and-deep-learning-theory">Machine Learning and Deep Learning Theory</a></li>
+<li><a href="#probability-and-statistics">Probability and Statistics</a></li>
+<li><a href="#theoretical-computer-science">Theoretical Computer Science</a></li>
+</ol></div></header>
+<section aria-labelledby="machine-learning-and-deep-learning-theory"><h3 id="machine-learning-and-deep-learning-theory">Machine Learning and Deep Learning Theory</h3>
+
 <span id="ml-systems"></span>
 <span id="technical-notes"></span>
-<h3 id="pretraining">I. Language Model Pretraining</h3><p>Autoregressive objectives, scaling laws, initialization, training stability, and computational efficiency.</p>
+<h4 id="pretraining">Language Model Pretraining</h4>
+<p>Autoregressive objectives, scaling laws, initialization, training stability, and computational efficiency.</p>
 
-</section>
-<section aria-labelledby="optimization">
-<h3 id="optimization">II. Optimization and Learning Dynamics</h3><p>How optimizer choice, curvature, and the spectrum of the Hessian shape neural network training.</p>
+<h4 id="optimization">Optimization and Learning Dynamics</h4>
+<p>How optimizer choice, curvature, and the spectrum of the Hessian shape neural network training.</p>
 
-</section>
-<section aria-labelledby="architectures">
-<h3 id="architectures">III. Model Architectures and Algorithms</h3><p>Attention mechanisms, transformer architectures, inductive biases, and efficient inference.</p>
+<h4 id="architectures">Model Architectures and Algorithms</h4>
+<p>Attention mechanisms, transformer architectures, inductive biases, and efficient inference.</p>
 
-</section>
-<section aria-labelledby="generalization">
-<h3 id="generalization">IV. Statistical Learning and Feature Learning</h3><p>High-dimensional statistical inference, generalization, and the conditions under which neural networks learn features or behave like kernel methods.</p>
-
-</section>
-<section aria-labelledby="model-cognition">
 <span id="research"></span>
-<h3 id="model-cognition">V. Model Cognition and Emergent Computation</h3><p>In <a href="code.html#learning-to-infer">Learning to Infer</a>, I study which inference algorithms transformers acquire during training and how to identify and test these computations in learned representations.</p>
+<h4 id="model-cognition">Model Cognition and Emergent Computation</h4>
+<p>In <a href="code.html#learning-to-infer">Learning to Infer</a>, I study which inference algorithms transformers acquire during training and how to identify and test these computations in learned representations.</p>
 
-</section>
-<section aria-labelledby="inference-and-sampling">
-<span id="reinforcement-learning"></span>
-<h3 id="inference-and-sampling">VI. Sampling, Generative Models and Post-Training</h3><p>Sampling and inference in high dimensions, diffusion models, reinforcement learning, and language model post-training.</p>
+<h4 id="training-reports">Training Reports and Experiments</h4>
+<p>Training configurations, architectural ablations, and reproducible experiments in language model training.</p>
 
-</section>
-<section aria-labelledby="training-reports">
-<h3 id="training-reports">VII. Training Reports and Experiments</h3><p>Training configurations, architectural ablations, and reproducible experiments in language model training.</p>
-
-</section>
-<section aria-labelledby="resources"><h3 id="resources">VIII. Selected Resources</h3>
-<p>An evolving collection of courses, lecture notes, monographs, research papers, technical reports, and implementations on the mathematical, algorithmic, and empirical foundations of modern deep learning.</p>
-<details class="resource-group"><summary><h4>Language Model Pretraining and Architecture <span class="metadata">(7 resources)</span></h4></summary>
+<h4 id="resources">Selected Resources</h4><p>An evolving collection of courses, lecture notes, monographs, research papers, technical reports, and implementations on the mathematical, algorithmic, and empirical foundations of modern deep learning.</p>
+<details class="resource-group"><summary><h5>Language Model Pretraining and Architecture <span class="metadata">(6 resources)</span></h5></summary>
 <ul class="notebook-list">
 <li><a href="https://deep-learning-alchemy.github.io/" target="_blank" rel="noopener noreferrer">Stanford CS 312 — Deep Learning Alchemy</a></li>
 <li><a href="https://cs336.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford CS 336 — Language Modeling from Scratch</a></li>
 <li><a href="https://web.stanford.edu/class/msande319/" target="_blank" rel="noopener noreferrer">Stanford MS&amp;E 319 — Efficient Generative Language Models</a></li>
-<li><a href="https://edoliberty.com/algorithms-in-large-language-models/" target="_blank" rel="noopener noreferrer">Alexandr Andoni and Edo Liberty — Algorithms in Large Language Models</a></li>
 <li><a href="https://kaifeng.ac/llms-from-scratch/2025/" target="_blank" rel="noopener noreferrer">Kaifeng Lyu — Large Language Models from Scratch: Theory and Practice</a></li>
 <li><a href="https://djhsu.notion.site/COMS-6998-7-Spring-2025-Theoretical-Foundations-of-Large-Language-Models-127a251f6d5d80f6b037dcca22bf4b85" target="_blank" rel="noopener noreferrer">Daniel Hsu — Theoretical Foundations of Large Language Models</a></li>
 <li><a href="https://web.stanford.edu/class/cs224n/" target="_blank" rel="noopener noreferrer">Stanford CS 224N — Natural Language Processing with Deep Learning</a></li>
 </ul>
 </details>
-<details class="resource-group"><summary><h4>Optimization and High-Dimensional Training Dynamics <span class="metadata">(12 resources)</span></h4></summary>
+<details class="resource-group"><summary><h5>Optimization and High-Dimensional Training Dynamics <span class="metadata">(11 resources)</span></h5></summary>
 <ul class="notebook-list">
 <li><a href="https://elliotpaquette.github.io/summer-school-2026-notes/" target="_blank" rel="noopener noreferrer">Elliot Paquette — Power Laws in Data and Optimization</a></li>
 <li><a href="https://elliotpaquette.github.io/notes/RMTandOptimization-20240701.pdf" target="_blank" rel="noopener noreferrer">Elliot Paquette — Random Matrix Theory of High-Dimensional Optimization</a></li>
@@ -79,14 +69,13 @@
 <li><a href="https://elliotpaquette.github.io/" target="_blank" rel="noopener noreferrer">Elliot Paquette — Research and Lecture Notes</a></li>
 <li><a href="https://cypaquette.github.io/" target="_blank" rel="noopener noreferrer">Courtney Paquette — Research and Lecture Notes</a></li>
 <li><a href="https://arxiv.org/abs/1606.04838" target="_blank" rel="noopener noreferrer">Optimization Methods for Large-Scale Machine Learning</a> <span class="metadata">— Léon Bottou, Frank E. Curtis, Jorge Nocedal</span></li>
-<li><a href="https://arxiv.org/abs/1405.4980" target="_blank" rel="noopener noreferrer">Convex Optimization: Algorithms and Complexity</a> <span class="metadata">— Sébastien Bubeck</span></li>
 <li><a href="https://web.stanford.edu/class/ee364b/lectures.html" target="_blank" rel="noopener noreferrer">Stanford EE364B — Advanced Optimization</a></li>
 <li><a href="https://damek.github.io/STAT-4830/" target="_blank" rel="noopener noreferrer">Damek Davis — Numerical Optimization for Data Science and Machine Learning</a></li>
 <li><a href="https://optmlclass.github.io/" target="_blank" rel="noopener noreferrer">EC525 — Optimization for Machine Learning</a></li>
 <li><a href="https://www.swojtowytsch.com/teaching/689-deep-learning/optimization-for-deep-learning" target="_blank" rel="noopener noreferrer">Stephan Wojtowytsch — Optimization for Deep Learning</a></li>
 </ul>
 </details>
-<details class="resource-group"><summary><h4>Mathematical Foundations of Deep Learning <span class="metadata">(12 resources)</span></h4></summary>
+<details class="resource-group"><summary><h5>Mathematical Foundations of Deep Learning <span class="metadata">(12 resources)</span></h5></summary>
 <ul class="notebook-list">
 <li><a href="https://misiakie.github.io/SDS659.html" target="_blank" rel="noopener noreferrer">Theodor Misiakiewicz — Mathematics of Deep Learning</a></li>
 <li><a href="https://princetonuniversity.github.io/princeton-cos514-fall25.github.io/" target="_blank" rel="noopener noreferrer">Sanjeev Arora — Princeton COS 514: Fundamentals of Deep Learning</a></li>
@@ -102,7 +91,7 @@
 <li><a href="https://mitliagkas.github.io/ift6169-2027/" target="_blank" rel="noopener noreferrer">Ioannis Mitliagkas — Theoretical Principles for Deep Learning (Winter 2027)</a></li>
 </ul>
 </details>
-<details class="resource-group"><summary><h4>PyTorch and Implementation <span class="metadata">(8 resources)</span></h4></summary>
+<details class="resource-group"><summary><h5>PyTorch and Implementation <span class="metadata">(8 resources)</span></h5></summary>
 <ul class="notebook-list">
 <li><a href="https://docs.pytorch.org/tutorials/" target="_blank" rel="noopener noreferrer">Official PyTorch Tutorials</a></li>
 <li><a href="https://github.com/karpathy/nn-zero-to-hero" target="_blank" rel="noopener noreferrer">Andrej Karpathy — Neural Networks: Zero to Hero</a></li>
@@ -114,7 +103,7 @@
 <li><a href="https://github.com/gpu-mode/lectures" target="_blank" rel="noopener noreferrer">GPU MODE — GPU Programming and Performance Lectures</a></li>
 </ul>
 </details>
-<details class="resource-group"><summary><h4>Empirical Training and Experimental Methodology <span class="metadata">(7 resources)</span></h4></summary>
+<details class="resource-group"><summary><h5>Empirical Training and Experimental Methodology <span class="metadata">(7 resources)</span></h5></summary>
 <ul class="notebook-list">
 <li><a href="https://github.com/google-research/tuning_playbook" target="_blank" rel="noopener noreferrer">Google Research — Deep Learning Tuning Playbook</a></li>
 <li><a href="https://mlcommons.org/benchmarks/algorithms/" target="_blank" rel="noopener noreferrer">MLCommons — AlgoPerf</a></li>
@@ -125,28 +114,16 @@
 <li><a href="https://github.com/KellerJordan/modded-nanogpt" target="_blank" rel="noopener noreferrer">NanoGPT Speedrun</a></li>
 </ul>
 </details>
-<details class="resource-group"><summary><h4>High-Dimensional Statistics and Statistical Mechanics <span class="metadata">(7 resources)</span></h4></summary>
-<ul class="notebook-list">
-<li><a href="https://www.stat.berkeley.edu/~songmei/Teaching/STAT260_Spring2021/index.html" target="_blank" rel="noopener noreferrer">Song Mei — Mean Field Asymptotics in Statistical Learning</a></li>
-<li><a href="https://idephics.github.io/EPFLDoctoralLecture2023/" target="_blank" rel="noopener noreferrer">EPFL — Statistical Physics for Optimization and Learning (2023)</a></li>
-<li><a href="https://sphinxteam.github.io/EPFLDoctoralLecture2021/" target="_blank" rel="noopener noreferrer">EPFL — Statistical Physics for Optimization and Learning (2021)</a></li>
-<li><a href="https://elliotpaquette.github.io/high-dimensional-probability/course/index.html" target="_blank" rel="noopener noreferrer">Elliot Paquette — High-Dimensional Probability</a></li>
-<li><a href="https://webapps.math.uci.edu/~rvershyn/teaching/hdp/hdp.html" target="_blank" rel="noopener noreferrer">Roman Vershynin — High-Dimensional Probability</a></li>
-<li><a href="https://www.di.ens.fr/~fbach/learning_theory_class_2025/index.html" target="_blank" rel="noopener noreferrer">Francis Bach — Learning Theory Course</a></li>
-<li><a href="https://probml.github.io/pml-book/" target="_blank" rel="noopener noreferrer">Kevin Murphy — Probabilistic Machine Learning</a></li>
-</ul>
-</details>
-<details class="resource-group"><summary><h4>Neural Architectures and Algorithmic Theory <span class="metadata">(6 resources)</span></h4></summary>
+<details class="resource-group"><summary><h5>Neural Architectures and Algorithmic Theory <span class="metadata">(5 resources)</span></h5></summary>
 <ul class="notebook-list">
 <li><a href="https://arxiv.org/abs/2312.10794" target="_blank" rel="noopener noreferrer">A mathematical perspective on Transformers</a> <span class="metadata">— Borjan Geshkovski et al.</span></li>
-<li><a href="https://arxiv.org/abs/2207.09238" target="_blank" rel="noopener noreferrer">Formal Algorithms for Transformers</a> <span class="metadata">— Mary Phuong, Marcus Hutter</span></li>
 <li><a href="https://nlp.seas.harvard.edu/annotated-transformer/" target="_blank" rel="noopener noreferrer">The Annotated Transformer</a></li>
 <li><a href="https://srush.github.io/annotated-s4/" target="_blank" rel="noopener noreferrer">The Annotated S4</a></li>
 <li><a href="https://sebastianraschka.com/llm-architecture-gallery/" target="_blank" rel="noopener noreferrer">Sebastian Raschka — LLM Architecture Gallery</a></li>
 <li><a href="https://web.stanford.edu/class/cs25/" target="_blank" rel="noopener noreferrer">Stanford CS 25 — Transformers United</a></li>
 </ul>
 </details>
-<details class="resource-group"><summary><h4>Industry Pretraining and Training Systems <span class="metadata">(11 resources)</span></h4></summary>
+<details class="resource-group"><summary><h5>Industry Pretraining and Training Systems <span class="metadata">(11 resources)</span></h5></summary>
 <ul class="notebook-list">
 <li><a href="https://marin.community/" target="_blank" rel="noopener noreferrer">Marin — Open Pretraining Research and Training Reports</a></li>
 <li><a href="https://marin.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">Marin Documentation</a></li>
@@ -161,7 +138,7 @@
 <li><a href="https://github.com/huggingface/nanotron" target="_blank" rel="noopener noreferrer">Hugging Face — Nanotron</a></li>
 </ul>
 </details>
-<details class="resource-group"><summary><h4>Model Technical Reports <span class="metadata">(9 resources)</span></h4></summary>
+<details class="resource-group"><summary><h5>Model Technical Reports <span class="metadata">(9 resources)</span></h5></summary>
 <ul class="notebook-list">
 <li><a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener noreferrer">The Llama 3 Herd of Models</a> <span class="metadata">— Aaron Grattafiori et al.</span></li>
 <li><a href="https://arxiv.org/abs/2405.04434" target="_blank" rel="noopener noreferrer">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a> <span class="metadata">— DeepSeek-AI et al.</span></li>
@@ -174,7 +151,7 @@
 <li><a href="https://arxiv.org/abs/2205.01068" target="_blank" rel="noopener noreferrer">OPT: Open Pre-trained Transformer Language Models</a> <span class="metadata">— Susan Zhang et al.</span></li>
 </ul>
 </details>
-<details class="resource-group"><summary><h4>Post-Training, Reinforcement Learning, and Generative Modeling <span class="metadata">(8 resources)</span></h4></summary>
+<details class="resource-group"><summary><h5>Post-Training, Reinforcement Learning, and Generative Modeling <span class="metadata">(8 resources)</span></h5></summary>
 <ul class="notebook-list">
 <li><a href="https://rlhfbook.com/" target="_blank" rel="noopener noreferrer">Nathan Lambert — Reinforcement Learning from Human Feedback</a></li>
 <li><a href="https://rlhfbook.com/course" target="_blank" rel="noopener noreferrer">Nathan Lambert — Post-Training Course</a></li>
@@ -186,8 +163,8 @@
 <li><a href="https://github.com/huggingface/trl" target="_blank" rel="noopener noreferrer">Hugging Face — TRL</a></li>
 </ul>
 </details>
-<details class="resource-group"><summary><h4>Foundational and Research Papers <span class="metadata">(29 resources)</span></h4></summary>
-<details class="resource-group"><summary><h5>Pretraining, Scaling, and Parameterization <span class="metadata">(5 resources)</span></h5></summary>
+<details class="resource-group"><summary><h5>Foundational and Research Papers <span class="metadata">(29 resources)</span></h5></summary>
+<details class="resource-group"><summary><h6>Pretraining, Scaling, and Parameterization <span class="metadata">(5 resources)</span></h6></summary>
 <ul class="notebook-list">
 <li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need</a> <span class="metadata">— Ashish Vaswani et al.</span></li>
 <li><a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener noreferrer">Scaling Laws for Neural Language Models</a> <span class="metadata">— Jared Kaplan et al.</span></li>
@@ -196,7 +173,7 @@
 <li><a href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener noreferrer">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness</a> <span class="metadata">— Tri Dao et al.</span></li>
 </ul>
 </details>
-<details class="resource-group"><summary><h5>Optimization Algorithms <span class="metadata">(9 resources)</span></h5></summary>
+<details class="resource-group"><summary><h6>Optimization Algorithms <span class="metadata">(9 resources)</span></h6></summary>
 <ul class="notebook-list">
 <li><a href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener noreferrer">Adam: A Method for Stochastic Optimization</a> <span class="metadata">— Diederik P. Kingma, Jimmy Ba</span></li>
 <li><a href="https://arxiv.org/abs/1711.05101" target="_blank" rel="noopener noreferrer">Decoupled Weight Decay Regularization</a> <span class="metadata">— Ilya Loshchilov, Frank Hutter</span></li>
@@ -209,7 +186,7 @@
 <li><a href="https://arxiv.org/abs/2502.16982" target="_blank" rel="noopener noreferrer">Muon is Scalable for LLM Training</a> <span class="metadata">— Jingyuan Liu et al.</span></li>
 </ul>
 </details>
-<details class="resource-group"><summary><h5>Optimization and Learning Dynamics <span class="metadata">(8 resources)</span></h5></summary>
+<details class="resource-group"><summary><h6>Optimization and Learning Dynamics <span class="metadata">(8 resources)</span></h6></summary>
 <ul class="notebook-list">
 <li><a href="https://arxiv.org/abs/2103.00065" target="_blank" rel="noopener noreferrer">Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability</a> <span class="metadata">— Jeremy M. Cohen et al.</span></li>
 <li><a href="https://arxiv.org/abs/2207.14484" target="_blank" rel="noopener noreferrer">Adaptive Gradient Methods at the Edge of Stability</a> <span class="metadata">— Jeremy M. Cohen et al.</span></li>
@@ -221,7 +198,7 @@
 <li><a href="https://arxiv.org/abs/2605.05683" target="_blank" rel="noopener noreferrer">Spectral Lens: Activation and Gradient Spectra as Diagnostics of LLM Optimization</a> <span class="metadata">— Andy Zeyi Liu, Elliot Paquette, John Sous</span></li>
 </ul>
 </details>
-<details class="resource-group"><summary><h5>Generalization, Feature Learning, and Statistical Inference <span class="metadata">(7 resources)</span></h5></summary>
+<details class="resource-group"><summary><h6>Generalization, Feature Learning, and Statistical Inference <span class="metadata">(7 resources)</span></h6></summary>
 <ul class="notebook-list">
 <li><a href="https://arxiv.org/abs/1806.07572" target="_blank" rel="noopener noreferrer">Neural Tangent Kernel: Convergence and Generalization in Neural Networks</a> <span class="metadata">— Arthur Jacot, Franck Gabriel, Clément Hongler</span></li>
 <li><a href="https://arxiv.org/abs/1812.07956" target="_blank" rel="noopener noreferrer">On Lazy Training in Differentiable Programming</a> <span class="metadata">— Lenaic Chizat, Edouard Oyallon, Francis Bach</span></li>
@@ -233,7 +210,41 @@
 </ul>
 </details>
 </details>
-</section></div>
+</section>
+<section aria-labelledby="probability-and-statistics"><h3 id="probability-and-statistics">Probability and Statistics</h3>
+
+<h4 id="generalization">Statistical Learning and Feature Learning</h4>
+<p>High-dimensional statistical inference, generalization, and the conditions under which neural networks learn features or behave like kernel methods.</p>
+
+<span id="reinforcement-learning"></span>
+<h4 id="inference-and-sampling">Sampling, Generative Models and Post-Training</h4>
+<p>Sampling and inference in high dimensions, diffusion models, reinforcement learning, and language model post-training.</p>
+
+<h4>Selected Resources</h4>
+<details class="resource-group"><summary><h5>High-Dimensional Statistics and Statistical Mechanics <span class="metadata">(7 resources)</span></h5></summary>
+<ul class="notebook-list">
+<li><a href="https://www.stat.berkeley.edu/~songmei/Teaching/STAT260_Spring2021/index.html" target="_blank" rel="noopener noreferrer">Song Mei — Mean Field Asymptotics in Statistical Learning</a></li>
+<li><a href="https://idephics.github.io/EPFLDoctoralLecture2023/" target="_blank" rel="noopener noreferrer">EPFL — Statistical Physics for Optimization and Learning (2023)</a></li>
+<li><a href="https://sphinxteam.github.io/EPFLDoctoralLecture2021/" target="_blank" rel="noopener noreferrer">EPFL — Statistical Physics for Optimization and Learning (2021)</a></li>
+<li><a href="https://elliotpaquette.github.io/high-dimensional-probability/course/index.html" target="_blank" rel="noopener noreferrer">Elliot Paquette — High-Dimensional Probability</a></li>
+<li><a href="https://webapps.math.uci.edu/~rvershyn/teaching/hdp/hdp.html" target="_blank" rel="noopener noreferrer">Roman Vershynin — High-Dimensional Probability</a></li>
+<li><a href="https://www.di.ens.fr/~fbach/learning_theory_class_2025/index.html" target="_blank" rel="noopener noreferrer">Francis Bach — Learning Theory Course</a></li>
+<li><a href="https://probml.github.io/pml-book/" target="_blank" rel="noopener noreferrer">Kevin Murphy — Probabilistic Machine Learning</a></li>
+</ul>
+</details>
+</section>
+<section aria-labelledby="theoretical-computer-science"><h3 id="theoretical-computer-science">Theoretical Computer Science</h3>
+
+<h4>Selected Resources</h4>
+<details class="resource-group"><summary><h5>Algorithms and Complexity <span class="metadata">(3 resources)</span></h5></summary>
+<ul class="notebook-list">
+<li><a href="https://edoliberty.com/algorithms-in-large-language-models/" target="_blank" rel="noopener noreferrer">Alexandr Andoni and Edo Liberty — Algorithms in Large Language Models</a></li>
+<li><a href="https://arxiv.org/abs/1405.4980" target="_blank" rel="noopener noreferrer">Convex Optimization: Algorithms and Complexity</a> <span class="metadata">— Sébastien Bubeck</span></li>
+<li><a href="https://arxiv.org/abs/2207.09238" target="_blank" rel="noopener noreferrer">Formal Algorithms for Transformers</a> <span class="metadata">— Mary Phuong, Marcus Hutter</span></li>
+</ul>
+</details>
+</section>
+</div>
 </main>
 </div>
 </body>

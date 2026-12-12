@@ -867,11 +867,7 @@ strong {
   height: auto;
   border-radius: 8px;
   display: block;
-  margin: 0 auto 12px;
-}
-
-.profile-affiliation {
-  margin-bottom: 14px;
+  margin: 0 auto 16px;
 }
 
 .contact-links {
@@ -1033,7 +1029,8 @@ strong {
 }
 
 .ml-notebook .resource-group summary h4,
-.ml-notebook .resource-group summary h5 {
+.ml-notebook .resource-group summary h5,
+.ml-notebook .resource-group summary h6 {
   display: inline;
   font-size: 16px;
   font-weight: 500;

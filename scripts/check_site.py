@@ -117,7 +117,9 @@ for group in resource_groups:
             assert escape(resource['title']) in ml_html
 for category in (*ml_notes.CATEGORIES, *ml_notes.ALIASES, 'technical-notes'):
     assert f'id="{category}"' in ml_html
-assert re.findall(r'<section aria-labelledby="([^"]+)">', ml_html) == [*ml_notes.CATEGORIES, 'resources']
+assert re.findall(r'<section aria-labelledby="([^"]+)">', ml_html) == list(ml_notes.SUBJECTS)
+assert [href for href in disclosures.hrefs if href.startswith('#')] == ['#main', *('#' + key for key in ml_notes.SUBJECTS)]
+assert 'id="resources"' in ml_html
 assert 'code.html#learning-to-infer' in disclosures.hrefs
 home = (ROOT/'index.html').read_text()
 projects = (ROOT/'projects.html').read_text()

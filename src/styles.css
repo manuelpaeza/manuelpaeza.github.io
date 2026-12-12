@@ -147,8 +147,7 @@ p { margin: 0 0 14px; }
 .entry-links:empty { display: none; }
 strong { font-weight: 600; }
 .profile-panel { text-align: center; }
-.profile-photo { width: 100%; max-width: 280px; height: auto; border-radius: 8px; display: block; margin: 0 auto 12px; }
-.profile-affiliation { margin-bottom: 14px; }
+.profile-photo { width: 100%; max-width: 280px; height: auto; border-radius: 8px; display: block; margin: 0 auto 16px; }
 .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; max-width: 280px; margin-inline: auto; font-size: 14px; }
 .contact-links a { white-space: nowrap; }
 .contact-email { font-size: 14px; margin: 8px 0 0; overflow-wrap: anywhere; }
@@ -203,7 +202,8 @@ strong { font-weight: 600; }
   border-radius: 2px;
 }
 .ml-notebook .resource-group summary h4,
-.ml-notebook .resource-group summary h5 {
+.ml-notebook .resource-group summary h5,
+.ml-notebook .resource-group summary h6 {
   display: inline;
   font-size: 16px;
   font-weight: 500;
