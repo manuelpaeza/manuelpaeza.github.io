@@ -69,9 +69,6 @@ def page(filename, title, description, body, home=False, redirect=None, extra_he
     prefix = "../" * (len(Path(filename).parts) - 1)
     active = "ml-notes.html" if filename.startswith("ml-notes/") else filename
     nav = ' '.join(f'<a href="{prefix}{url}"'+(' aria-current="page"' if active==url else '')+f'>{name}</a>' for name,url in [('Home','index.html'),('Publications','publications.html'),('Academic Projects','projects.html'),('Code','code.html'),('Research Notes','ml-notes.html'),('CV','manuelpaez_curriculum_vitae.pdf')])
-    css_version = "20261125-library" if filename == "ml-notes.html" else "20261125-hybrid"
-    if filename in ('index.html', 'publications.html', 'projects.html', 'code.html'):
-        css_version = '20261205-icons'
     canonical = 'https://manuelpaeza.github.io/' + ('' if home else filename)
     if home:
         image = canonical + PROFILE_PHOTO
@@ -90,13 +87,14 @@ def page(filename, title, description, body, home=False, redirect=None, extra_he
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description, quote=True)}">
 <link rel="canonical" href="{canonical}">
+<link rel="icon" type="image/svg+xml" sizes="any" href="{prefix}assets/favicon.svg">
 <meta property="og:title" content="{escape(title, quote=True)}">
 <meta property="og:description" content="{escape(description, quote=True)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canonical}">
 <link rel="preload" href="{prefix}assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{prefix}assets/fonts/IBMPlexSans-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{prefix}styles.css?v={css_version}">
+<link rel="stylesheet" href="{prefix}styles.css?v=20261211">
 {refresh}
 {extra_head}
 </head>
@@ -170,7 +168,7 @@ def main(preview=False):
     home += '<section><h2>Teaching</h2><ul class="teaching"><li>Course Assistant, CS 6998: Algorithms for Massive Data · '+link('Fall 2025','https://www.cs.columbia.edu/~andoni/algoF25/index.html')+'</li><li>Course Assistant, CS 4995: Randomized Algorithms · Fall 2024</li></ul></section>'
     home += '<section><h2>Selected Course Projects</h2>'+listing(projects[:3],project)+'<p>'+link('All projects and lecture notes →','projects.html')+'</p></section>'
     home += '<section><h2>Personal Interests</h2><p>Outside of research, I enjoy reading novels and publications such as Bloomberg, the Financial Times, and The Economist. I also enjoy ballet, opera, and orchestral performances, visiting art galleries and coffee shops, cooking, and staying active through squash, fencing, soccer, running, and tennis.</p></section></div>'
-    home += f'<aside class="profile-panel" aria-label="Profile and contact"><img class="profile-photo" src="{PROFILE_PHOTO}" alt="Portrait of Manuel Paez"><div class="contact-links">'+' '.join(link(t,u,t) for t,u in contacts)+'</div><p class="contact-email">'+link('manuel.paez@columbia.edu','mailto:manuel.paez@columbia.edu','Email')+'</p></aside>'
+    home += f'<aside class="profile-panel" aria-label="Profile and contact"><img class="profile-photo" src="{PROFILE_PHOTO}" alt="Portrait of Manuel Paez"><p class="profile-affiliation metadata">Computer Science &amp; Mathematics<br>Columbia University</p><div class="contact-links">'+' '.join(link(t,u,t) for t,u in contacts)+'</div><p class="contact-email">'+link('manuel.paez@columbia.edu','mailto:manuel.paez@columbia.edu','Email')+'</p></aside>'
     page('index.html','Manuel Paez','Manuel Paez — Research in theoretical computer science, applied mathematics, and machine learning.',home,True)
     pubs=''
     for category in dict.fromkeys(p[0] for p in papers): pubs+='<section><h2>'+category+'</h2>'+listing([p for p in papers if p[0]==category],paper)+'</section>'
